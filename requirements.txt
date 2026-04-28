@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+openai
+python-dotenv
+pydantic
+motor
+bcrypt
+python-jose[cryptography]
+google-generativeai
+httpx
+jinja2
+python-multipart

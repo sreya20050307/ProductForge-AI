@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductForge AI | Forge Your Brand Voice</title>
+    <link rel="stylesheet" href="/css/landing-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="landing-page">
+    <div class="bg-glow"></div>
+
+    <nav class="landing-nav" id="main-nav">
+        <div class="logo">
+            <i class="fas fa-hammer"></i>
+            <span>ProductForge AI</span>
+        </div>
+        <div class="nav-auth">
+            <a href="/login" class="btn btn-secondary">Login</a>
+            <a href="/register" class="btn btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="landing-hero">
+            <div class="hero-tagline">AI-Powered Content Engine</div>
+            <h1>Forge Your Brand Voice with <span class="accent-text">Intelligence</span></h1>
+            <p>Generate high-fidelity, SEO-optimized product descriptions from simple data in seconds. Stop writing, start forging.</p>
+            
+            <div class="hero-btns">
+                <a href="/register" class="btn btn-primary btn-lg">Start Forging Free</a>
+                <a href="#features" class="btn btn-secondary btn-lg">Explore Features</a>
+            </div>
+
+            <div class="hero-mockup-container">
+                <div class="hero-mockup">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200" alt="ProductForge Dashboard Preview">
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <h2>The Forge Toolkit</h2>
+                <p>Everything you need to dominate e-commerce copy.</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Instant Copy</h3>
+                    <p>Go from raw product features to a professional, sales-ready description in less than 3 seconds.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-search-dollar"></i></div>
+                    <h3>SEO Masterclass</h3>
+                    <p>Naturally woven keywords that satisfy both human readers and search engine algorithms.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sliders"></i></div>
+                    <h3>Tone Control</h3>
+                    <p>Switch between Luxury, Casual, or Professional tones with a single click to match your brand identity.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="landing-footer">
+        <div class="footer-content">
+            <div class="logo mb-4" style="justify-content: center;">
+                <i class="fas fa-hammer"></i>
+                <span>ProductForge AI</span>
+            </div>
+            <p>&copy; 2026 ProductForge AI. Built for the future of e-commerce.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ProductForge AI</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <i class="fas fa-hammer"></i>
+                <span>ProductForge AI</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-page="home"><i class="fas fa-home"></i> Dashboard</li>
+                <li data-page="generator"><i class="fas fa-wand-magic-sparkles"></i> Generator</li>
+                <li data-page="history"><i class="fas fa-history"></i> History</li>
+                <li id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </ul>
+            <div class="sidebar-footer">
+                <p>Logged in as: <br><strong id="user-display-name">User</strong></p>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="user-profile">
+                    <div class="api-status">
+                        <span class="status-dot"></span>
+                        AI Engine Ready
+                    </div>
+                </div>
+            </header>
+
+            <div id="content-area">
+                <!-- Dashboard Home -->
+                <section id="home-page" class="page active">
+                    <div class="hero-section">
+                        <h2>Welcome back, <span id="welcome-name">Forge Master</span>!</h2>
+                        <p>You have generated <span id="stat-total-gens" class="accent-text">0</span> descriptions so far. Ready to forge more?</p>
+                        <button class="btn btn-primary start-gen-btn">Start New Project <i class="fas fa-plus"></i></button>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-file-alt"></i>
+                            <div class="stat-info">
+                                <span class="stat-value" id="dash-total-gens">0</span>
+                                <span class="stat-label">Total Descriptions</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="stat-info">
+                                <span class="stat-value">Real-time</span>
+                                <span class="stat-label">Generation Speed</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="stat-info">
+                                <span class="stat-value">Secure</span>
+                                <span class="stat-label">Data Privacy</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Generator Page -->
+                <section id="generator-page" class="page">
+                    <div class="generator-container">
+                        <div class="form-card glass">
+                            <h3>Product Configuration</h3>
+                            <form id="product-form">
+                                <div class="form-group">
+                                    <label for="p-name">Product Name</label>
+                                    <input type="text" id="p-name" placeholder="e.g. Pro-Sound Noise Cancelling Headphones" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="p-category">Category</label>
+                                        <input type="text" id="p-category" placeholder="e.g. Electronics" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="p-tone">Default Tone</label>
+                                        <select id="p-tone">
+                                            <option value="formal">Formal & Professional</option>
+                                            <option value="casual">Casual & Friendly</option>
+                                            <option value="luxury">Luxury & Premium</option>
+                                            <option value="witty">Witty & Creative</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Key Features (Press Enter to add)</label>
+                                    <div class="tag-input-container" id="features-container">
+                                        <input type="text" id="feature-input" placeholder="Add feature...">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>SEO Keywords (Press Enter to add)</label>
+                                    <div class="tag-input-container" id="keywords-container">
+                                        <input type="text" id="keyword-input" placeholder="Add keyword...">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block" id="generate-btn">
+                                    <span class="btn-text">Forge All Content</span>
+                                    <span class="loading-spinner hidden"></span>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Result Section -->
+                        <div class="output-container hidden" id="output-section">
+                            <div class="output-tabs">
+                                <button class="tab-btn active" data-tab="tab-desc">Description</button>
+                                <button class="tab-btn" data-tab="tab-bullets">Bullets</button>
+                                <button class="tab-btn" data-tab="tab-usage">Usage</button>
+                                <button class="tab-btn" data-tab="tab-variations">Variations</button>
+                                <button class="tab-btn" data-tab="tab-analysis">AI Analysis</button>
+                            </div>
+                            <div class="tab-content glass">
+                                <div id="tab-desc" class="tab-pane active">
+                                    <div class="content-header">
+                                        <h4>SEO Product Description</h4>
+                                        <div class="actions">
+                                            <button class="btn-icon copy-btn" title="Copy"><i class="fas fa-copy"></i></button>
+                                            <button class="btn-icon download-btn" title="Download"><i class="fas fa-download"></i></button>
+                                        </div>
+                                    </div>
+                                    <div class="content-body" id="desc-output"></div>
+                                </div>
+                                <div id="tab-bullets" class="tab-pane">
+                                    <div class="content-header">
+                                        <h4>Feature Highlights</h4>
+                                        <button class="btn-icon copy-btn"><i class="fas fa-copy"></i></button>
+                                    </div>
+                                    <ul class="bullets-list" id="bullets-output"></ul>
+                                </div>
+                                <div id="tab-usage" class="tab-pane">
+                                    <div class="content-header">
+                                        <h4>Usage Scenarios</h4>
+                                        <button class="btn-icon copy-btn"><i class="fas fa-copy"></i></button>
+                                    </div>
+                                    <div class="usage-grid" id="usage-output"></div>
+                                </div>
+                                <div id="tab-variations" class="tab-pane">
+                                    <div class="content-header"><h4>Tone Variations</h4></div>
+                                    <div class="variations-container" id="variations-output"></div>
+                                </div>
+                                <div id="tab-analysis" class="tab-pane">
+                                    <div class="content-header"><h4>Performance Analysis</h4></div>
+                                    <div class="analysis-grid" id="analysis-output"></div>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary btn-block mt-4" id="reset-form-btn">Forge Another</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- History Page -->
+                <section id="history-page" class="page">
+                    <div class="history-table-container glass">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-list">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/js/script.js"></script>
+</body>
+</html>
